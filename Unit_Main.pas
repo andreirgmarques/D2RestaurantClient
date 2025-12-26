@@ -10,8 +10,20 @@ type
   TFormMain = class(TForm)
   private
     { Private declarations }
+    FAccountId: Integer;
+    FAccountName: String;
+    FUserId: Integer;
+    FUserName: String;
+    FUserEmail: String;
+    FUserAdmin: Boolean;
   public
     { Public declarations }
+    property AccountId: Integer write FAccountId;
+    property AccountName: String write FAccountName;
+    property UserId: Integer write FUserId;
+    property UserName: String write FUserName;
+    property UserEmail: String write FUserEmail;
+    property UserAdmin: Boolean write FUserAdmin;
   end;
 
 var

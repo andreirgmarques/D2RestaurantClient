@@ -132,6 +132,9 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\D2Restaurant\Common\Useful.pas"/>
+        <DCCReference Include="..\D2Restaurant\Common\Auth.API.Client.pas"/>
+        <DCCReference Include="..\D2Restaurant\Common\D2Bridge.Rest.Http.pas"/>
+        <DCCReference Include="..\D2Restaurant\Common\D2Restaurant.API.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

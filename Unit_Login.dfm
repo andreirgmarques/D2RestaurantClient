@@ -13,6 +13,7 @@ object FormLogin: TFormLogin
   Font.Style = []
   Position = poScreenCenter
   OnActivate = FormActivate
+  OnDestroy = FormDestroy
   TextHeight = 15
   object PnlContainer: TPanel
     Left = 0
@@ -24,10 +25,6 @@ object FormLogin: TFormLogin
     Color = 2975718
     ParentBackground = False
     TabOrder = 0
-    ExplicitLeft = 256
-    ExplicitTop = 128
-    ExplicitWidth = 185
-    ExplicitHeight = 41
     object ImgLogo: TImage
       Left = 0
       Top = 0
@@ -265,10 +262,6 @@ object FormLogin: TFormLogin
       Color = clWhite
       ParentBackground = False
       TabOrder = 0
-      ExplicitLeft = 184
-      ExplicitTop = 216
-      ExplicitWidth = 185
-      ExplicitHeight = 41
       object LblTitle: TLabel
         Left = 112
         Top = 24
@@ -309,6 +302,7 @@ object FormLogin: TFormLogin
         Top = 136
         Width = 256
         Height = 23
+        PasswordChar = '*'
         TabOrder = 1
       end
       object ChkKeepOpen: TCheckBox
