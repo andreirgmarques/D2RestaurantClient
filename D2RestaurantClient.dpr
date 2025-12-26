@@ -7,7 +7,8 @@ uses
   Useful in '..\D2Restaurant\Common\Useful.pas',
   Auth.API.Client in '..\D2Restaurant\Common\Auth.API.Client.pas',
   D2Bridge.Rest.Http in '..\D2Restaurant\Common\D2Bridge.Rest.Http.pas',
-  D2Restaurant.API in '..\D2Restaurant\Common\D2Restaurant.API.pas';
+  D2Restaurant.API in '..\D2Restaurant\Common\D2Restaurant.API.pas',
+  SalesOrder.API.Client in '..\D2Restaurant\Common\SalesOrder.API.Client.pas';
 
 {$R *.res}
 

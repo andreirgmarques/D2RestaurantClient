@@ -135,6 +135,7 @@
         <DCCReference Include="..\D2Restaurant\Common\Auth.API.Client.pas"/>
         <DCCReference Include="..\D2Restaurant\Common\D2Bridge.Rest.Http.pas"/>
         <DCCReference Include="..\D2Restaurant\Common\D2Restaurant.API.pas"/>
+        <DCCReference Include="..\D2Restaurant\Common\SalesOrder.API.Client.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
