@@ -6,7 +6,8 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids, FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet,
-  FireDAC.Comp.Client, Vcl.StdCtrls;
+  FireDAC.Comp.Client, Vcl.StdCtrls, Vcl.Printers, Unit_ThreadPrinter, 
+  System.IniFiles, System.IOUtils;
 
 type
   TFormMain = class(TForm)
@@ -24,7 +25,36 @@ type
     MtbSalesOrderPreparingdescription: TStringField;
     MtbSalesOrderPreparingstatus: TStringField;
     BtnLoad: TButton;
+    LblPrinter: TLabel;
+    CbxPrinters: TComboBox;
+    LblLastOrderId: TLabel;
+    EdtLastOrderId: TEdit;
+    BtnStartPrinter: TButton;
+    MtbPrinterSalesOrder: TFDMemTable;
+    IntegerField1: TIntegerField;
+    IntegerField2: TIntegerField;
+    IntegerField3: TIntegerField;
+    IntegerField4: TIntegerField;
+    StringField1: TStringField;
+    DateTimeField1: TDateTimeField;
+    FloatField1: TFloatField;
+    FloatField2: TFloatField;
+    StringField2: TStringField;
+    StringField3: TStringField;
+    MtbPrinterSalesOrderItems: TFDMemTable;
+    IntegerField5: TIntegerField;
+    IntegerField6: TIntegerField;
+    MtbPrinterSalesOrderItemsid_sales_order: TIntegerField;
+    MtbPrinterSalesOrderItemsid_product: TIntegerField;
+    MtbPrinterSalesOrderItemsproduct_name: TStringField;
+    MtbPrinterSalesOrderItemsid_product_category: TIntegerField;
+    MtbPrinterSalesOrderItemsproduct_category_name: TStringField;
+    MtbPrinterSalesOrderItemsqty: TFloatField;
+    MtbPrinterSalesOrderItemsproduct_price: TFloatField;
+    MtbPrinterSalesOrderItemstotal_price: TFloatField;
+    MtbPrinterSalesOrderItemsdescription: TStringField;
     procedure BtnLoadClick(Sender: TObject);
+    procedure BtnStartPrinterClick(Sender: TObject);
   private
     { Private declarations }
     FAccountId: Integer;
@@ -33,6 +63,7 @@ type
     FUserName: String;
     FUserEmail: String;
     FUserAdmin: Boolean;
+    FThreadPrinter: TThreadPrinter; 
   public
     { Public declarations }
     property AccountId: Integer write FAccountId;
@@ -41,6 +72,8 @@ type
     property UserName: String write FUserName;
     property UserEmail: String write FUserEmail;
     property UserAdmin: Boolean write FUserAdmin;
+
+    procedure LoadPrinters(ALastPrinter: String);
   end;
 
 var
@@ -55,13 +88,49 @@ uses D2Restaurant.API;
 procedure TFormMain.BtnLoadClick(Sender: TObject);
 begin
   var LSalesOrder := D2RestaurantAPI.SalesOrder.SalesOrderPreparing;
-
   if LSalesOrder.SuccessWithContent then
   begin
     MtbSalesOrderPreparing.Close;
     MtbSalesOrderPreparing.CreateDataSet;
     LSalesOrder.ToDataSet(MtbSalesOrderPreparing, 'data');
   end;
+end;
+
+procedure TFormMain.BtnStartPrinterClick(Sender: TObject);
+begin
+  if CbxPrinters.ItemIndex < 0 then
+  begin
+    MessageDlg('Select Printer', mtError, [mbOK], 0);
+    Exit;
+  end;
+
+  CbxPrinters.Enabled     := False;
+  EdtLastOrderId.Enabled  := False;
+  BtnStartPrinter.Enabled := False;
+
+//  Printer.SetPrinter(CbxPrinters.Text);
+
+  var LConfig := TIniFile.Create(TPath.Combine(TDirectory.GetCurrentDirectory, 'Config.ini'));
+  try
+    LConfig.WriteString('Printer', 'Last Printer Name', CbxPrinters.Text);
+  finally
+    LConfig.Free;
+  end;
+  
+  FThreadPrinter := TThreadPrinter.Create(
+    CbxPrinters.Text, 
+    StrToInt(EdtLastOrderId.Text), 
+    MtbPrinterSalesOrder, 
+    MtbPrinterSalesOrderItems
+  );
+end;
+
+procedure TFormMain.LoadPrinters(ALastPrinter: String);
+begin
+  CbxPrinters.Items.Clear;
+  for var LIndex := 0 to Pred(Printer.Printers.Count) do
+    CbxPrinters.Items.Add(Printer.Printers[LIndex]);
+  CbxPrinters.ItemIndex := CbxPrinters.Items.IndexOf(ALastPrinter);
 end;
 
 end.

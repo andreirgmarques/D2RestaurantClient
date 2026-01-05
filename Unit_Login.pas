@@ -87,7 +87,9 @@ begin
     Exit;
   end;
 
-  var LConfig := TIniFile.Create(TPath.Combine(TDirectory.GetCurrentDirectory, 'Config.ini'));
+  var LLastPrinterName  := '';
+  var LLastSalesOrderId := 0;
+  var LConfig           := TIniFile.Create(TPath.Combine(TDirectory.GetCurrentDirectory, 'Config.ini'));
   try
     LConfig.WriteBool('Login', 'Keep Open', ChkKeepOpen.Checked);
     if ChkKeepOpen.Checked then
@@ -99,6 +101,8 @@ begin
       LConfig.WriteString('Login', 'User', '');
       LConfig.WriteString('Login', 'Password', '');
     end;
+    LLastPrinterName  := LConfig.ReadString('Printer', 'Last Printer Name', '');
+    LLastSalesOrderId := LConfig.ReadInteger('Printer', 'Last Sales Order Id', 0);
   finally
     LConfig.Free;
   end;
@@ -111,6 +115,8 @@ begin
   FormMain.UserName    := LJSONUser.GetValue<String>('username');
   FormMain.UserEmail   := LJSONUser.GetValue<String>('useremail');
   FormMain.UserAdmin   := LJSONUser.GetValue<Boolean>('useradmin');
+  FormMain.LoadPrinters(LLastPrinterName);
+  FormMain.EdtLastOrderId.Text := LLastSalesOrderId.ToString;
   FormMain.ShowModal;
 end;
 

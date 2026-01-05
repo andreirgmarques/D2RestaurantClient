@@ -12,6 +12,20 @@ object FormMain: TFormMain
   Font.Style = []
   Position = poScreenCenter
   TextHeight = 15
+  object LblPrinter: TLabel
+    Left = 24
+    Top = 24
+    Width = 38
+    Height = 15
+    Caption = 'Printer:'
+  end
+  object LblLastOrderId: TLabel
+    Left = 416
+    Top = 24
+    Width = 70
+    Height = 15
+    Caption = 'Last Order Id:'
+  end
   object DbgSalesOrderPreparing: TDBGrid
     Left = 24
     Top = 152
@@ -88,6 +102,32 @@ object FormMain: TFormMain
     TabOrder = 1
     OnClick = BtnLoadClick
   end
+  object CbxPrinters: TComboBox
+    Left = 72
+    Top = 21
+    Width = 289
+    Height = 23
+    Style = csDropDownList
+    TabOrder = 2
+  end
+  object EdtLastOrderId: TEdit
+    Left = 497
+    Top = 21
+    Width = 199
+    Height = 23
+    CharCase = ecUpperCase
+    TabOrder = 3
+    Text = '0'
+  end
+  object BtnStartPrinter: TButton
+    Left = 720
+    Top = 20
+    Width = 89
+    Height = 25
+    Caption = 'Start Printer'
+    TabOrder = 4
+    OnClick = BtnStartPrinterClick
+  end
   object DscSalesOrderPreparing: TDataSource
     DataSet = MtbSalesOrderPreparing
     Left = 168
@@ -136,6 +176,98 @@ object FormMain: TFormMain
     object MtbSalesOrderPreparingstatus: TStringField
       FieldName = 'status'
       Size = 50
+    end
+  end
+  object MtbPrinterSalesOrder: TFDMemTable
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
+    UpdateOptions.CheckRequired = False
+    UpdateOptions.AutoCommitUpdates = True
+    Left = 552
+    Top = 56
+    object IntegerField1: TIntegerField
+      FieldName = 'id'
+    end
+    object IntegerField2: TIntegerField
+      FieldName = 'id_account'
+    end
+    object IntegerField3: TIntegerField
+      FieldName = 'id_user'
+    end
+    object IntegerField4: TIntegerField
+      FieldName = 'id_tag'
+    end
+    object StringField1: TStringField
+      FieldName = 'tag_name'
+      Size = 100
+    end
+    object DateTimeField1: TDateTimeField
+      FieldName = 'date'
+    end
+    object FloatField1: TFloatField
+      FieldName = 'total_price'
+    end
+    object FloatField2: TFloatField
+      FieldName = 'total_qty'
+    end
+    object StringField2: TStringField
+      DisplayWidth = 200
+      FieldName = 'description'
+      Size = 200
+    end
+    object StringField3: TStringField
+      FieldName = 'status'
+      Size = 50
+    end
+  end
+  object MtbPrinterSalesOrderItems: TFDMemTable
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
+    UpdateOptions.CheckRequired = False
+    UpdateOptions.AutoCommitUpdates = True
+    Left = 648
+    Top = 56
+    object IntegerField5: TIntegerField
+      FieldName = 'id'
+    end
+    object IntegerField6: TIntegerField
+      FieldName = 'id_account'
+    end
+    object MtbPrinterSalesOrderItemsid_sales_order: TIntegerField
+      FieldName = 'id_sales_order'
+    end
+    object MtbPrinterSalesOrderItemsid_product: TIntegerField
+      FieldName = 'id_product'
+    end
+    object MtbPrinterSalesOrderItemsproduct_name: TStringField
+      FieldName = 'product_name'
+      Size = 200
+    end
+    object MtbPrinterSalesOrderItemsid_product_category: TIntegerField
+      FieldName = 'id_product_category'
+    end
+    object MtbPrinterSalesOrderItemsproduct_category_name: TStringField
+      FieldName = 'product_category_name'
+      Size = 100
+    end
+    object MtbPrinterSalesOrderItemsqty: TFloatField
+      FieldName = 'qty'
+    end
+    object MtbPrinterSalesOrderItemsproduct_price: TFloatField
+      FieldName = 'product_price'
+    end
+    object MtbPrinterSalesOrderItemstotal_price: TFloatField
+      FieldName = 'total_price'
+    end
+    object MtbPrinterSalesOrderItemsdescription: TStringField
+      FieldName = 'description'
+      Size = 200
     end
   end
 end

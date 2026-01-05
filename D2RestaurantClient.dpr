@@ -8,7 +8,8 @@ uses
   Auth.API.Client in '..\D2Restaurant\Common\Auth.API.Client.pas',
   D2Bridge.Rest.Http in '..\D2Restaurant\Common\D2Bridge.Rest.Http.pas',
   D2Restaurant.API in '..\D2Restaurant\Common\D2Restaurant.API.pas',
-  SalesOrder.API.Client in '..\D2Restaurant\Common\SalesOrder.API.Client.pas';
+  SalesOrder.API.Client in '..\D2Restaurant\Common\SalesOrder.API.Client.pas',
+  Unit_ThreadPrinter in 'Unit_ThreadPrinter.pas';
 
 {$R *.res}
 
