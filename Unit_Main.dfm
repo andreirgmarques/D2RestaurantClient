@@ -10,7 +10,9 @@ object FormMain: TFormMain
   Font.Height = -12
   Font.Name = 'Segoe UI'
   Font.Style = []
+  Menu = MainMenu
   Position = poScreenCenter
+  OnClose = FormClose
   TextHeight = 15
   object LblPrinter: TLabel
     Left = 24
@@ -268,6 +270,18 @@ object FormMain: TFormMain
     object MtbPrinterSalesOrderItemsdescription: TStringField
       FieldName = 'description'
       Size = 200
+    end
+  end
+  object MainMenu: TMainMenu
+    Left = 48
+    Top = 64
+    object ag1: TMenuItem
+      Caption = 'Tag'
+      OnClick = ag1Click
+    end
+    object ag2: TMenuItem
+      Caption = 'Close'
+      OnClick = ag2Click
     end
   end
 end

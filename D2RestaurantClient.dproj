@@ -137,6 +137,15 @@
         <DCCReference Include="..\D2Restaurant\Common\D2Restaurant.API.pas"/>
         <DCCReference Include="..\D2Restaurant\Common\SalesOrder.API.Client.pas"/>
         <DCCReference Include="Unit_ThreadPrinter.pas"/>
+        <DCCReference Include="..\D2Restaurant\Common\Tag.API.Client.pas"/>
+        <DCCReference Include="Unit_TagSearch.pas">
+            <Form>FormTagSearch</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Unit_Tag.pas">
+            <Form>FormTag</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

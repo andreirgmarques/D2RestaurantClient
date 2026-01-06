@@ -7,7 +7,7 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids, FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, Vcl.StdCtrls, Vcl.Printers, Unit_ThreadPrinter, 
-  System.IniFiles, System.IOUtils;
+  System.IniFiles, System.IOUtils, Vcl.Menus;
 
 type
   TFormMain = class(TForm)
@@ -53,8 +53,14 @@ type
     MtbPrinterSalesOrderItemsproduct_price: TFloatField;
     MtbPrinterSalesOrderItemstotal_price: TFloatField;
     MtbPrinterSalesOrderItemsdescription: TStringField;
+    MainMenu: TMainMenu;
+    ag1: TMenuItem;
+    ag2: TMenuItem;
     procedure BtnLoadClick(Sender: TObject);
     procedure BtnStartPrinterClick(Sender: TObject);
+    procedure ag1Click(Sender: TObject);
+    procedure ag2Click(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
     FAccountId: Integer;
@@ -83,7 +89,19 @@ implementation
 
 {$R *.dfm}
 
-uses D2Restaurant.API;
+uses D2Restaurant.API, Unit_TagSearch;
+
+procedure TFormMain.ag1Click(Sender: TObject);
+begin
+  if FormTagSearch = nil then
+    FormTagSearch := TFormTagSearch.Create(Application);
+  FormTagSearch.ShowModal;
+end;
+
+procedure TFormMain.ag2Click(Sender: TObject);
+begin
+  Self.Close;
+end;
 
 procedure TFormMain.BtnLoadClick(Sender: TObject);
 begin
@@ -123,6 +141,11 @@ begin
     MtbPrinterSalesOrder, 
     MtbPrinterSalesOrderItems
   );
+end;
+
+procedure TFormMain.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  Application.Terminate;
 end;
 
 procedure TFormMain.LoadPrinters(ALastPrinter: String);
