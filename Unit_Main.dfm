@@ -2,7 +2,7 @@ object FormMain: TFormMain
   Left = 0
   Top = 0
   Caption = 'FormMain'
-  ClientHeight = 558
+  ClientHeight = 501
   ClientWidth = 839
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -28,11 +28,32 @@ object FormMain: TFormMain
     Height = 15
     Caption = 'Last Order Id:'
   end
+  object LblUrlPanel: TLabel
+    Left = 24
+    Top = 63
+    Width = 56
+    Height = 15
+    Caption = 'URL Panel:'
+  end
+  object LblCode: TLabel
+    Left = 352
+    Top = 63
+    Width = 31
+    Height = 15
+    Caption = 'Code:'
+  end
+  object LblWebhook: TLabel
+    Left = 24
+    Top = 97
+    Width = 54
+    Height = 15
+    Caption = 'Webhook:'
+  end
   object DbgSalesOrderPreparing: TDBGrid
     Left = 24
-    Top = 152
+    Top = 160
     Width = 785
-    Height = 289
+    Height = 313
     DataSource = DscSalesOrderPreparing
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
     TabOrder = 0
@@ -97,7 +118,7 @@ object FormMain: TFormMain
   end
   object BtnLoad: TButton
     Left = 24
-    Top = 121
+    Top = 129
     Width = 75
     Height = 25
     Caption = 'Load'
@@ -130,10 +151,53 @@ object FormMain: TFormMain
     TabOrder = 4
     OnClick = BtnStartPrinterClick
   end
+  object EdtUrlPanel: TEdit
+    Left = 86
+    Top = 58
+    Width = 203
+    Height = 23
+    TabOrder = 5
+    Text = 'http://localhost:8890'
+  end
+  object EdtCode: TEdit
+    Left = 389
+    Top = 58
+    Width = 203
+    Height = 23
+    TabOrder = 6
+  end
+  object BtnParing: TButton
+    Left = 656
+    Top = 57
+    Width = 89
+    Height = 25
+    Caption = 'Paring'
+    TabOrder = 7
+    OnClick = BtnParingClick
+  end
+  object EdtWebhook: TEdit
+    Left = 86
+    Top = 92
+    Width = 506
+    Height = 23
+    TabStop = False
+    Color = clBtnFace
+    ReadOnly = True
+    TabOrder = 8
+  end
+  object BtnSendInfoPanel: TButton
+    Left = 112
+    Top = 129
+    Width = 113
+    Height = 25
+    Caption = 'Send Info Panel'
+    TabOrder = 9
+    OnClick = BtnSendInfoPanelClick
+  end
   object DscSalesOrderPreparing: TDataSource
     DataSet = MtbSalesOrderPreparing
     Left = 168
-    Top = 184
+    Top = 272
   end
   object MtbSalesOrderPreparing: TFDMemTable
     FetchOptions.AssignedValues = [evMode]
@@ -144,7 +208,7 @@ object FormMain: TFormMain
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
     Left = 240
-    Top = 184
+    Top = 272
     object MtbSalesOrderPreparingid: TIntegerField
       FieldName = 'id'
     end
@@ -188,8 +252,8 @@ object FormMain: TFormMain
     UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
-    Left = 552
-    Top = 56
+    Left = 568
+    Top = 272
     object IntegerField1: TIntegerField
       FieldName = 'id'
     end
@@ -233,8 +297,8 @@ object FormMain: TFormMain
     UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
-    Left = 648
-    Top = 56
+    Left = 664
+    Top = 272
     object IntegerField5: TIntegerField
       FieldName = 'id'
     end
@@ -273,8 +337,8 @@ object FormMain: TFormMain
     end
   end
   object MainMenu: TMainMenu
-    Left = 48
-    Top = 64
+    Left = 64
+    Top = 272
     object ag1: TMenuItem
       Caption = 'Tag'
       OnClick = ag1Click

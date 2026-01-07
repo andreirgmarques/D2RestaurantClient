@@ -56,11 +56,21 @@ type
     MainMenu: TMainMenu;
     ag1: TMenuItem;
     ag2: TMenuItem;
+    LblUrlPanel: TLabel;
+    EdtUrlPanel: TEdit;
+    EdtCode: TEdit;
+    LblCode: TLabel;
+    BtnParing: TButton;
+    EdtWebhook: TEdit;
+    LblWebhook: TLabel;
+    BtnSendInfoPanel: TButton;
     procedure BtnLoadClick(Sender: TObject);
     procedure BtnStartPrinterClick(Sender: TObject);
     procedure ag1Click(Sender: TObject);
     procedure ag2Click(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure BtnParingClick(Sender: TObject);
+    procedure BtnSendInfoPanelClick(Sender: TObject);
   private
     { Private declarations }
     FAccountId: Integer;
@@ -89,7 +99,7 @@ implementation
 
 {$R *.dfm}
 
-uses D2Restaurant.API, Unit_TagSearch;
+uses D2Restaurant.API, Unit_TagSearch, D2Bridge.Rest.Http;
 
 procedure TFormMain.ag1Click(Sender: TObject);
 begin
@@ -112,6 +122,25 @@ begin
     MtbSalesOrderPreparing.CreateDataSet;
     LSalesOrder.ToDataSet(MtbSalesOrderPreparing, 'data');
   end;
+end;
+
+procedure TFormMain.BtnParingClick(Sender: TObject);
+begin
+  if (EdtUrlPanel.Text = '') or (EdtCode.Text = '') then
+  begin
+    MessageDlg('URL or code of the Panel fail', TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
+    Exit;
+  end;
+
+  var LURL      := BuildURL(EdtUrlPanel.Text, ['api', 'loginqrcode'], ['code=' + EdtCode.Text]);
+  var LResponse := RESTGetToJSON(LURL);
+  if LResponse.SuccessWithContent then
+    EdtWebhook.Text := LResponse.AsJSONObject.GetValue<String>('webhook');
+end;
+
+procedure TFormMain.BtnSendInfoPanelClick(Sender: TObject);
+begin
+  RESTGetToJSON(EdtWebhook.Text + MtbSalesOrderPreparing.FieldByName('id').AsString);
 end;
 
 procedure TFormMain.BtnStartPrinterClick(Sender: TObject);
